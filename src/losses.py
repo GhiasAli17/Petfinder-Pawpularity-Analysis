@@ -1,4 +1,6 @@
 import torch
+# instead of calling it saliency_loss, the more appropriate name is feature-activation regularization loss, since it is not a true saliency loss which usually invovles
+# the gradients, However in our case, we are using the feature activation by averaging the last swin block feature maps over channel
 def saliency_loss(spatial_feat, pet_masks, return_stats=False):
     """
     Feature-activation regularization using aligned pet masks.
